@@ -176,6 +176,7 @@ class Application(tk.Tk):
             result_parts.append(self.format_section("Лог доказательства методом резолюции:", content))
 
         results_before_gpt = "\n".join(result_parts)
+        #print(results_before_gpt)
         proof = Proofer()
         result = proof.call_proofs(results_before_gpt)
 
@@ -186,4 +187,5 @@ class Application(tk.Tk):
         self.ScrolledText2.delete("1.0", tk.END)
         self.ScrolledText2.insert("1.0", result_text)
         self.ScrolledText2.configure(state='disabled')
+
 
